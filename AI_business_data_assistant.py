@@ -20,7 +20,7 @@ print("Unique invoices:", df["InvoiceNo"].nunique())
 print("Unique products:", df["StockCode"].nunique())
 print("Unique customers:", df["CustomerID"].nunique())
 print("Unique countries:", df["Country"].nunique())
-print(df["Country"].value_counts().head(10))
+print(df["Country"].value_counts().head(38))
 
 #Change to correct datatypes
 df["InvoiceNo"] = df["InvoiceNo"].astype("string")
@@ -42,7 +42,9 @@ print(df[(df["Quantity"] < 0) & ~df["InvoiceNo"].str.startswith("C", na=False)].
 
 
 print("Number of transactions with price below 0: ", (df["UnitPrice"] < 0).sum()) # Only 2
-print(df[df["UnitPrice"] < 0].head()) # both are adjusting bad debt
+print(df[df["UnitPrice"] < 0].head()) # both are adjusting bad debt with invoiceNo including an A
+print(df[df["InvoiceNo"].str.startswith("A", na=False)].head()) # A means adjust bad debt and the stockcode B means the same
+#print(df[df["StockCode"] == "B"].head())
 print("Number of transactions with price at exactly 0: ", (df["UnitPrice"] == 0).sum()) #2515
 print(df[df["UnitPrice"] == 0].sample(10))
 print("Proportion of cancellations with a price at or below 0: ", (df[df["InvoiceNo"].str.startswith("C")]["UnitPrice"] <= 0).mean()) # no cancellations have a price at or below 0
@@ -87,5 +89,4 @@ print("Remaining missing descriptions:", df["Description_clean"].isna().sum())
 
 #Change missing descriptions to "Unknown"
 df["Description_clean"] = df["Description_clean"].fillna("Unknown")
-
-
+print(df.info())

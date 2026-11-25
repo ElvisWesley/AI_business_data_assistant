@@ -1,0 +1,24 @@
+Dataset Information
+This is a transactional data set which contains all the transactions occurring between 01/12/2010 (1. december 2010) and 09/12/2011 (9. december 2011) for a UK-based and registered non-store online retail.
+The company mainly sells unique all-occasion gifts. Many customers of the company are wholesalers.
+Each row is one product on one invoice, so an invoice with several products has several rows.
+
+Variable Information
+InvoiceNo: Invoice number. Nominal, a 6-digit integral number uniquely assigned to each transaction. If this code starts with letter 'C', it indicates a cancellation. If this code starts with letter "A" it indicates bad debt adjustment.
+StockCode: Product (item) code. Nominal, a 5-digit integral number uniquely assigned to each distinct product. Some contain letters as well, so column is stored as string.
+Description: Product (item) name. Nominal. Contained multiple missing values which are changed to "Unknown". Some products have multiple descriptions, most often a comment from staff such as "damaged". The description column is changed to "Description_clean" after imputing the missing values.
+Quantity: The quantities of each product (item) per transaction. Numeric. Negative for cancellations and stock adjustments.
+InvoiceDate: Invoice Date and time. Numeric, the day and time when each transaction was generated.
+UnitPrice: Unit price. Numeric, Product price per unit in sterling. Can be 0.
+CustomerID: Customer number. Nominal, a 5-digit integral number uniquely assigned to each customer. Contains multiple missing values.
+Country: Country name. Nominal, the name of the country where each customer resides.
+
+Identify product from StockCode.
+Revenue is calculated from (Quantity * UnitPrice).
+A sale is a row with a positive Quantity, a UnitPrice above 0 and an InvoiceNo that does not start with 'C'. Questions about sales, revenue, units sold and best selling products only use sale rows.
+A question about which products sold the most means the total Quantity sold, unless the question asks for revenue.
+All cancellations have a negative Quantity and a positive UnitPrice. Questions about cancellations or returns use these rows.
+Negative quantities without a C in InvoiceNo are stock adjustments with price 0 and notes like "damaged" or "check", not actual sales.
+The Country column contains exactly these values: United Kingdom, Germany, France, EIRE, Spain, Netherlands, Belgium, Switzerland, Portugal, Australia, Norway, Italy, Channel Islands, Finland, Cyprus, Sweden, Unspecified, Austria, Denmark, Japan, Poland, Israel, USA, Hong Kong, Singapore, Iceland, Canada, Greece, Malta, United Arab Emirates, European Community, RSA, Lebanon, Lithuania, Brazil, Czech Republic, Bahrain, Saudi Arabia.
+Ireland is written as EIRE, South Africa as RSA, United States or America as USA, and UK, Britain or England as United Kingdom.
+The data cannot answer questions about profit, costs, margins, customer names, product categories or forecasts. It also has no live data and cannot be changed. Questions about these topics, or requests to modify or delete data, should be politely rejected.
