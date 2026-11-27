@@ -1,4 +1,5 @@
 import pandas as pd
+import sqlite3
 
 df = pd.read_excel("Online Retail.xlsx")
 
@@ -25,6 +26,7 @@ print(df["Country"].value_counts().head(38))
 #Change to correct datatypes
 df["InvoiceNo"] = df["InvoiceNo"].astype("string")
 df["StockCode"] = df["StockCode"].astype("string")
+df["Description"] = df["Description"].astype("string")
 df["CustomerID"] = df["CustomerID"].astype("Int64")
 
 print(df[df["CustomerID"].isna()].sample(20, random_state=22))
@@ -87,6 +89,19 @@ df["Description_clean"] = df["Description"].fillna(df["StockCode"].map(descripti
 
 print("Remaining missing descriptions:", df["Description_clean"].isna().sum())
 
-#Change missing descriptions to "Unknown"
+# Change missing descriptions to "Unknown"
 df["Description_clean"] = df["Description_clean"].fillna("Unknown")
 print(df.info())
+
+
+# drop normal description column, only use clean one
+df_sql = df.drop(columns=["Description"]).copy()
+
+# Set up SQLite database
+conn = sqlite3.connect("online_retail.db")
+df_sql.to_sql("sales", conn, if_exists="replace", index=False)
+
+# Check that it worked
+print(pd.read_sql("SELECT COUNT(*) AS number_of_rows FROM sales", conn))
+print(pd.read_sql("SELECT * FROM sales LIMIT 3", conn))
+conn.close()
