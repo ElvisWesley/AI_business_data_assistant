@@ -82,9 +82,9 @@ Available tools:
 JSON keys: tool, metric, limit, country, month, year, product_name
 - metric: "quantity" (items sold, "sold the most"), "revenue" (money, turnover) or "orders" (number of orders). null for count_cancellations and unsupported.
 - limit: the number in the question, otherwise null
-- country: country name exactly as written in the dataset documentation, otherwise null, Ireland is written as EIRE, South Africa as RSA, United States or America as USA, and UK, Britain or England as United Kingdom.
+- country: country name exactly as written in the dataset documentation, otherwise null
 - month: number from 1 to 12, otherwise null
-- year: 2010 or 2011, only if the question names a year. Never guess the year, otherwise null
+- year: only if the question names a year. Never guess the year, otherwise null
 - product_name: only for product_sales, otherwise null
 Use unsupported for profit, costs, forecasts, customer names, product categories, charts, changing data, or anything unrelated to the sales data.
 
@@ -94,6 +94,9 @@ Dataset documentation:
 Examples:
 Question: What are the 3 best selling products in Spain in May 2011?
 {{"tool": "top_products", "metric": "quantity", "limit": 3, "country": "Spain", "month": 5, "year": 2011, "product_name": null}}
+
+Question: What are the best selling products in Ireland in December?
+{{"tool": "top_products", "metric": "quantity", "limit": null, "country": "EIRE", "month": 12, "year": null, "product_name": null}}
 
 Question: How much revenue came from Iceland?
 {{"tool": "total_sales", "metric": "revenue", "limit": null, "country": "Iceland", "month": null, "year": null, "product_name": null}}

@@ -19,7 +19,14 @@ CustomerID: Customer number. Nominal, a 5-digit integral number uniquely assigne
 
 Country: Country name. Nominal, the name of the country where each customer resides.
 The Country column contains exactly these values: United Kingdom, Germany, France, EIRE, Spain, Netherlands, Belgium, Switzerland, Portugal, Australia, Norway, Italy, Channel Islands, Finland, Cyprus, Sweden, Unspecified, Austria, Denmark, Japan, Poland, Israel, USA, Hong Kong, Singapore, Iceland, Canada, Greece, Malta, United Arab Emirates, European Community, RSA, Lebanon, Lithuania, Brazil, Czech Republic, Bahrain, Saudi Arabia.
-Ireland is written as EIRE, South Africa as RSA, United States or America as USA, and UK, Britain or England as United Kingdom.
+
+Ireland is written as EIRE in the Country column. A question about Ireland or Irish customers uses the country EIRE.
+
+South Africa is written as RSA in the Country column. A question about South Africa uses the country RSA.
+
+The United States and America are written as USA in the Country column. A question about the United States, America or the USA uses the country USA.
+
+UK, Britain and England are written as United Kingdom in the Country column. A question about the UK, Britain or England uses the country United Kingdom.
 
 Revenue is calculated from (Quantity * UnitPrice).
 
