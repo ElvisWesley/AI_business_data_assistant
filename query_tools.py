@@ -1,6 +1,6 @@
 import sqlite3
 
-DB_FILE = "online_retail.db"
+DB_FILE = "data/online_retail.db"
 
 # A sale has a positive quantity, a price above 0 and an invoice that does not start with C
 SALE_FILTER = "Quantity > 0 AND UnitPrice > 0 AND InvoiceNo NOT LIKE 'C%'"

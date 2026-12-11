@@ -1,7 +1,7 @@
 import pandas as pd
 import sqlite3
 
-df = pd.read_excel("Online Retail.xlsx")
+df = pd.read_excel("data/Online Retail.xlsx")
 
 #Settings to see all columns
 pd.set_option("display.max_columns", None)
@@ -98,7 +98,7 @@ print(df.info())
 df_sql = df.drop(columns=["Description"]).copy()
 
 # Set up SQLite database
-conn = sqlite3.connect("online_retail.db")
+conn = sqlite3.connect("data/online_retail.db")
 df_sql.to_sql("sales", conn, if_exists="replace", index=False)
 
 # Check that it worked
