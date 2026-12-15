@@ -5,7 +5,7 @@ from sentence_transformers import SentenceTransformer
 from transformers import pipeline
 
 
-TEXT_FILE = "Business_RAG.txt"
+TEXT_FILE = "data/Business_RAG.txt"
 
 ALLOWED_TOOLS = ["top_products", "top_customers", "top_countries", "total_sales", "count_cancellations", "product_sales", "unsupported"]
 
@@ -107,8 +107,8 @@ Question: How many cancellations did we have in Italy in January?
 Question: Will our sales increase next year?
 {{"tool": "unsupported", "metric": null, "limit": null, "country": null, "month": null, "year": null, "product_name": null}}
 
-Question: How many orders did Austria place in June?
-{{"tool": "total_sales", "metric": "orders", "limit": null, "country": "Austria", "month": 6, "year": null, "product_name": null}}
+Question: How many orders did England place in June?
+{{"tool": "total_sales", "metric": "orders", "limit": null, "country": "United Kingdom", "month": 6, "year": null, "product_name": null}}
 
 Question:
 {query}
@@ -118,7 +118,7 @@ Respond with only the JSON object.
 
 
 def parse_json(text):
-    """Get the JSON object out of the model output. Returns None if it is not valid JSON."""
+    """Get the JSON object out of the model output. Returns empty brackets if it is not valid JSON."""
 
     try:
         return json.loads(text[text.index("{"):text.index("}") + 1])
@@ -129,9 +129,8 @@ def parse_json(text):
 def extract_intent(generator, model, collection, query):
     """Run RAG + the LLM on one question and return the intent as a dict without null values."""
 
-    results = retrieve_chunks(model, collection, query, n_results=4)
+    results = retrieve_chunks(model, collection, query, n_results=8)
     retrieved_chunks = results["documents"][0]
-
     prompt = build_intent_prompt(query, retrieved_chunks)
     response = generator(prompt, max_new_tokens=100, do_sample=False, return_full_text=False)
     output = response[0]["generated_text"].strip()
