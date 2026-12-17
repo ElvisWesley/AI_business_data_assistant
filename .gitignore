@@ -1,0 +1,4 @@
+__pycache__/
+data/online_retail.db
+.env/
+.idea/

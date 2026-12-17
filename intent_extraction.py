@@ -2,7 +2,6 @@ import json
 
 import chromadb
 from sentence_transformers import SentenceTransformer
-from transformers import pipeline
 
 
 TEXT_FILE = "data/Business_RAG.txt"

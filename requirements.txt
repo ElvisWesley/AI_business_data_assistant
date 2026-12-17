@@ -1,0 +1,6 @@
+accelerate==1.15.0
+chromadb==1.5.9
+openpyxl==3.1.5
+pandas==3.0.0
+sentence-transformers==6.2.0
+transformers==5.2.0
